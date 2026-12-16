@@ -6,13 +6,17 @@ Dieses Projekt entwickelt HTML-Mathe-Apps für den Einsatz als SCORM-1.2-Lernpak
 
 ## Aktueller Stand
 
-Es sind inzwischen **zwei HTML-Anwendungen mit SCORM-Wrapper** vorhanden. Das Projekt ist damit über die reine Konzeptphase hinaus. Die Paketierung und eine erfolgreiche Ende-zu-Ende-Prüfung in Moodle sind durch den hier geprüften Repository-Stand jedoch noch nicht belegt.
+Es sind inzwischen **drei HTML-Anwendungen mit SCORM-Wrapper** vorhanden. Das Projekt ist damit über die reine Konzeptphase hinaus. Die Paketierung und eine erfolgreiche Ende-zu-Ende-Prüfung in Moodle sind durch den hier geprüften Repository-Stand jedoch noch nicht belegt.
+
+**Neu: Ableitungs-Akademie für Polynome** ([ableitungen-plnme.html](ableitungen-plnme.html)): 5 Aufgaben zum termweisen Ableiten von Polynomfunktionen (Grad 2 bis 6, maximal 3 Summanden, gemischte Vorzeichen). Eingabe der Ableitung als Term (Parser akzeptiert z. B. `12x^3 - 6x^2 + 5`, auch `2x`, `x^5`, Bruchschreibweise), Live-Vorschau, 3 Versuche pro Aufgabe, Bewertung 0-100 (eine Aufgabe = 20 Punkte, Fehlversuche senken die Punktzahl), Auswertung mit Lösungsweg (Summenregel, Faktorregel, Konstanten fallen weg) und Übermittlung an das LMS. Das passende Manifest liegt als `imsmanifest-ableitungen.xml` bei; ein fertiges ZIP-Paket (`Ableitungs-Akademie-Polynome-SCORM12.zip`) wird außerhalb des Repos bereitgestellt. Wichtig gegenüber den Stammfunktions-Apps: Der localStorage-Schlüssel für den Abgabestatus ist app-spezifisch (`mathe-schreck-ableit-submitted`), damit sich mehrere Apps im selben Moodle-Kurs nicht gegenseitig sperren.
 
 | Datei | Inhalt |
 |---|---|
 | [stmfkten-plnme.html](stmfkten-plnme.html) | Stammfunktions-Akademie für Polynome |
 | [stammfkt-vktete-Fkten.html](stammfkt-vktete-Fkten.html) | Stammfunktions-Akademie für linear verkettete Funktionen |
+| [ableitungen-plnme.html](ableitungen-plnme.html) | Ableitungs-Akademie für Polynome (Summenregel, Grad 2-6, max. 3 Summanden) |
 | [imsmanifest.xml](imsmanifest.xml) | Vorhandenes Manifest, dessen Startdatei-Zuordnung noch anzupassen ist |
+| [imsmanifest-ableitungen.xml](imsmanifest-ableitungen.xml) | Fertiges Manifest für die Ableitungs-Akademie (im ZIP als `imsmanifest.xml`) |
 
 Die Dateilinks oben öffnen den Quellcode auf GitHub, keine veröffentlichte Live-Demo. Fertige ZIP-Pakete sind im aktuellen Dateibaum nicht enthalten.
 
