@@ -35,9 +35,6 @@
     .input-field { background:#fff; border:2px solid #d0d0d0; color:#000; }
     .input-field:focus { border-color:#0088cc; box-shadow:0 0 0 3px rgba(0,136,204,.2); }
     .input-field:disabled { opacity:.55; cursor:not-allowed; }
-    .keypad-btn { background:#f0f0f0; border:1px solid #d0d0d0; color:#000; }
-    .keypad-btn:hover { background:#e0e0e0; }
-    .keypad-btn:active { background:#d0d0d0; }
 
     .dark body { background:#000; color:#fff; }
     .dark .accent-cyan{color:#00ffff;text-shadow:0 0 10px rgba(0,255,255,.5);}
@@ -47,8 +44,6 @@
     .dark .card { background:#0a0a0a; border:1px solid #333; box-shadow:0 0 20px rgba(0,255,255,.05); }
     .dark .input-field { background:#111; border:2px solid #333; color:#fff; }
     .dark .input-field:focus { border-color:#00ffff; box-shadow:0 0 0 3px rgba(0,255,255,.2); }
-    .dark .keypad-btn { background:#1a1a1a; border:1px solid #444; color:#fff; }
-    .dark .keypad-btn:hover { background:#222; border-color:#00ffff; box-shadow:0 0 10px rgba(0,255,255,.2); }
 
     .brand-title { font-family:'Creepster','Impact','Arial Black',sans-serif; letter-spacing:2px; }
 
@@ -80,9 +75,60 @@
     .modal-content { background:#fff; border-radius:16px; padding:28px; max-width:560px; width:92%; max-height:90vh; overflow-y:auto; }
     .dark .modal-content { background:#111; border:1px solid #333; box-shadow:0 0 40px rgba(0,255,255,.2); }
 
-    .keypad-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .keypad-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
     @media (min-width:768px){ .keypad-grid { grid-template-columns:repeat(6,1fr); } }
-    .keypad-btn { min-width:44px; min-height:44px; border-radius:8px; font-size:1.1rem; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+
+    /* ---------- Mathe-Keypad im Stil moderner Bildschirmtastaturen (iOS/Desmos) ---------- */
+    /* Tastatur-Plate als eigener Hintergrund, Tasten mit Verlauf, Schattenkante und Druck-Feedback */
+    #keypad-wrap { background:linear-gradient(180deg,#dfe2e8,#d3d7de); border:1px solid #c9cdd5; border-radius:16px; padding:10px; }
+    .dark #keypad-wrap { background:linear-gradient(180deg,#1c1c20,#131316); border-color:#2a2a30; }
+
+    .keypad-btn {
+      min-width:44px; min-height:48px; border-radius:11px;
+      font-size:1.15rem; font-weight:600; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      border:none; color:#1a1a1a;
+      background:linear-gradient(180deg,#ffffff 0%,#edeff3 100%);
+      box-shadow:0 1px 0 rgba(0,0,0,.12), 0 2px 3px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.85);
+      transition:background .06s, transform .06s, box-shadow .06s;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .keypad-btn:active {
+      background:#d9dce2; transform:translateY(1.5px);
+      box-shadow:0 0 0 rgba(0,0,0,0), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+    @media (hover:hover){ .keypad-btn:hover { background:linear-gradient(180deg,#f7f8fa,#e7e9ee); } }
+
+    /* Operatoren etwas dunkler (wie iOS-Nebentasten) */
+    .keypad-btn.k-op { background:linear-gradient(180deg,#e7eaef 0%,#d6dae1 100%); }
+    .keypad-btn.k-op:active { background:#c9ced6; }
+    /* Variablen-Tasten mit zartem Cyan-Stich */
+    .keypad-btn.k-var { background:linear-gradient(180deg,#e6f5fd 0%,#d2e9f8 100%); color:#045a82; }
+    .keypad-btn.k-var:active { background:#c2e0f2; }
+    /* Löschen-Tasten wie iOS-Backspace: dunkler Grauton */
+    .keypad-btn.k-fn { background:linear-gradient(180deg,#c9cdd6 0%,#b4b9c4 100%); }
+    .keypad-btn.k-fn:active { background:#a6acb8; }
+    /* Enter-Taste in Akzentfarbe (wie die iOS-Return-Taste) */
+    .keypad-btn.k-enter {
+      background:linear-gradient(180deg,#2fb2e8 0%,#0088cc 100%); color:#fff;
+      box-shadow:0 1px 0 rgba(0,0,0,.25), 0 2px 4px rgba(0,136,204,.35), inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .keypad-btn.k-enter:active { background:#0077b3; }
+
+    /* Dark Mode */
+    .dark .keypad-btn {
+      background:linear-gradient(180deg,#5c5d63 0%,#44454b 100%); color:#fff;
+      box-shadow:0 1px 0 rgba(0,0,0,.55), 0 2px 3px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .dark .keypad-btn:active { background:#3a3b40; transform:translateY(1.5px); box-shadow:0 0 0 rgba(0,0,0,0); }
+    .dark .keypad-btn.k-op { background:linear-gradient(180deg,#4b4c52 0%,#38393e 100%); }
+    .dark .keypad-btn.k-var { background:linear-gradient(180deg,#1d4a5c 0%,#123644 100%); color:#7fe3ff; }
+    .dark .keypad-btn.k-fn { background:linear-gradient(180deg,#3a3a3f 0%,#28282c 100%); }
+    .dark .keypad-btn.k-enter {
+      background:linear-gradient(180deg,#3ef2ff 0%,#00cfe8 100%); color:#00232b;
+      box-shadow:0 1px 0 rgba(0,0,0,.4), 0 2px 6px rgba(0,255,255,.25), inset 0 1px 0 rgba(255,255,255,.3);
+    }
+    .dark .keypad-btn.k-enter:active { background:#00b8d1; }
 
     .submit-btn-glow { position:relative; }
     .dark .submit-btn-glow:not(:disabled) { animation:pulse-glow 2s infinite; }
@@ -156,25 +202,25 @@
         <div id="syntax-feedback" class="text-sm min-h-[1.5em]" aria-live="polite"></div>
       </section>
 
-      <section class="card rounded-2xl p-4" id="keypad-wrap" aria-label="Mathe-Keypad">
+      <section id="keypad-wrap" aria-label="Mathe-Keypad">
         <p class="text-xs opacity-60 mb-3">Mathe-Keypad</p>
         <div class="keypad-grid">
-          <button class="keypad-btn" data-insert="x"  aria-label="x">x</button>
-          <button class="keypad-btn" data-insert="x^2" aria-label="x hoch 2">x²</button>
-          <button class="keypad-btn" data-insert="x^3" aria-label="x hoch 3">x³</button>
-          <button class="keypad-btn" data-insert="x^4" aria-label="x hoch 4">x⁴</button>
-          <button class="keypad-btn" data-insert="+" aria-label="Plus">+</button>
-          <button class="keypad-btn" data-insert="-" aria-label="Minus">−</button>
-          <button class="keypad-btn" data-insert="*" aria-label="Mal">·</button>
-          <button class="keypad-btn" data-insert="/" aria-label="Geteilt">/</button>
-          <button class="keypad-btn" data-insert="(" aria-label="Klammer auf">(</button>
-          <button class="keypad-btn" data-insert=")" aria-label="Klammer zu">)</button>
-          <button class="keypad-btn" data-insert="^" aria-label="Hoch">^</button>
-          <button class="keypad-btn accent-red" data-action="backspace" aria-label="Zeichen löschen">⌫</button>
+          <button class="keypad-btn k-var" data-insert="x"  aria-label="x">x</button>
+          <button class="keypad-btn k-var" data-insert="x^2" aria-label="x hoch 2">x²</button>
+          <button class="keypad-btn k-var" data-insert="x^3" aria-label="x hoch 3">x³</button>
+          <button class="keypad-btn k-var" data-insert="x^4" aria-label="x hoch 4">x⁴</button>
+          <button class="keypad-btn k-op" data-insert="+" aria-label="Plus">+</button>
+          <button class="keypad-btn k-op" data-insert="-" aria-label="Minus">−</button>
+          <button class="keypad-btn k-op" data-insert="*" aria-label="Mal">·</button>
+          <button class="keypad-btn k-op" data-insert="/" aria-label="Geteilt">/</button>
+          <button class="keypad-btn k-op" data-insert="(" aria-label="Klammer auf">(</button>
+          <button class="keypad-btn k-op" data-insert=")" aria-label="Klammer zu">)</button>
+          <button class="keypad-btn k-op" data-insert="^" aria-label="Hoch">^</button>
+          <button class="keypad-btn k-fn" data-action="backspace" aria-label="Zeichen löschen">⌫</button>
           <button class="keypad-btn" data-insert="7" aria-label="7">7</button>
           <button class="keypad-btn" data-insert="8" aria-label="8">8</button>
           <button class="keypad-btn" data-insert="9" aria-label="9">9</button>
-          <button class="keypad-btn accent-pink" data-action="clear" aria-label="Eingabe löschen">C</button>
+          <button class="keypad-btn k-fn" data-action="clear" aria-label="Eingabe löschen">C</button>
           <button class="keypad-btn" data-insert="4" aria-label="4">4</button>
           <button class="keypad-btn" data-insert="5" aria-label="5">5</button>
           <button class="keypad-btn" data-insert="6" aria-label="6">6</button>
@@ -183,7 +229,7 @@
           <button class="keypad-btn" data-insert="2" aria-label="2">2</button>
           <button class="keypad-btn" data-insert="3" aria-label="3">3</button>
           <button class="keypad-btn" data-insert="," aria-label="Komma">,</button>
-          <button class="keypad-btn accent-green md:col-span-2" data-action="confirm" aria-label="Bestätigen (Enter)">⏎</button>
+          <button class="keypad-btn k-enter md:col-span-2" data-action="confirm" aria-label="Bestätigen (Enter)">⏎</button>
         </div>
       </section>
 
